@@ -1,0 +1,25 @@
+type Book {
+    id: ID
+    name: String
+    pageCount: Int
+    author: Author
+}
+
+type Author {
+    id: ID
+    name: String
+}
+
+type Query {
+    books: [Book]
+    bookById(id: ID!): Book
+}
+
+type Mutation {
+    addBook(name: String!, pageCount: Int!, authorId: Int!): Book!
+    addAuthor(name: String!): Author!
+}
+
+type Subscription {
+    bookAdded: Book!
+}
